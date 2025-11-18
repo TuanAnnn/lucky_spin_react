@@ -1,36 +1,168 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎉 Lucky Spin - Next.js
 
-## Getting Started
+Ứng dụng quay thưởng may mắn được xây dựng với Next.js 14 (App Router), React 18, và Tailwind CSS.
 
-First, run the development server:
+## ✨ Tính năng
+
+- 🎯 Vòng quay với 42 người tham gia
+- 🏆 Chọn ngẫu nhiên 10 người trúng thưởng
+- 🎊 Hiệu ứng confetti khi có người trúng
+- 📊 Thống kê real-time
+- 🎨 Giao diện đẹp mắt với Tailwind CSS
+- 📱 Responsive trên mọi thiết bị
+- ⚡ Performance tối ưu với Next.js
+
+## 🚀 Cài đặt
+
+### Bước 1: Clone hoặc tải project
+
+```bash
+# Nếu có git
+git clone <repository-url>
+cd lucky-spin-nextjs
+
+# Hoặc giải nén file zip và cd vào folder
+```
+
+### Bước 2: Cài đặt dependencies
+
+```bash
+npm install
+# hoặc
+yarn install
+# hoặc
+pnpm install
+```
+
+### Bước 3: Chạy development server
 
 ```bash
 npm run dev
-# or
+# hoặc
 yarn dev
-# or
+# hoặc
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở trình duyệt và truy cập [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Cấu trúc thư mục
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+lucky-spin-nextjs/
+├── app/
+│   ├── globals.css          # Global styles với Tailwind
+│   ├── layout.jsx           # Root layout
+│   └── page.jsx             # Home page
+├── components/
+│   └── LuckySpinWheel.jsx   # Component vòng quay chính
+├── public/                  # Static assets
+├── .gitignore
+├── jsconfig.json            # Path aliases config
+├── next.config.js           # Next.js config
+├── package.json
+├── postcss.config.js        # PostCSS config
+├── tailwind.config.js       # Tailwind config
+└── README.md
+```
 
-## Learn More
+## 🎮 Cách sử dụng
 
-To learn more about Next.js, take a look at the following resources:
+1. **Quay thưởng**: Nhấn nút "🎯 Quay Thưởng"
+2. **Xem kết quả**: Danh sách người trúng thưởng hiển thị bên phải
+3. **Làm lại**: Nhấn nút "🔄 Làm Lại" để reset và chơi lại
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Công nghệ sử dụng
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Next.js 14** - React framework với App Router
+- **React 18** - UI library
+- **Tailwind CSS** - Utility-first CSS framework
+- **Lucide React** - Icon library
+- **Canvas API** - Vẽ vòng quay
 
-## Deploy on Vercel
+## 📝 Tùy chỉnh
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Thay đổi danh sách người tham gia
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Mở file `components/LuckySpinWheel.jsx` và chỉnh sửa mảng `initialParticipants`:
+
+```javascript
+const initialParticipants = [
+  "Người 1", "Người 2", "Người 3", // ... thêm tên của bạn
+];
+```
+
+### Thay đổi số lượng giải thưởng
+
+Trong file `components/LuckySpinWheel.jsx`, thay đổi:
+
+```javascript
+const maxWinners = 10; // Thay đổi số này
+```
+
+### Thay đổi màu sắc
+
+Chỉnh sửa mảng `colors` trong component:
+
+```javascript
+const colors = [
+  '#FF6B6B', '#4ECDC4', // ... thêm/sửa màu
+];
+```
+
+## 🚢 Deploy lên Production
+
+### Deploy lên Vercel (Khuyên dùng)
+
+1. Push code lên GitHub
+2. Truy cập [vercel.com](https://vercel.com)
+3. Import project từ GitHub
+4. Vercel sẽ tự động deploy
+
+### Deploy lên Netlify
+
+```bash
+npm run build
+# Upload folder .next lên Netlify
+```
+
+### Self-hosting
+
+```bash
+npm run build
+npm run start
+```
+
+## 🐛 Troubleshooting
+
+### Lỗi: Module not found
+
+```bash
+# Xóa node_modules và reinstall
+rm -rf node_modules
+npm install
+```
+
+### Lỗi: Canvas không hiển thị
+
+- Đảm bảo trình duyệt hỗ trợ Canvas API
+- Clear cache và reload trang
+
+### Lỗi: Tailwind styles không load
+
+```bash
+# Rebuild Tailwind
+npm run dev
+```
+
+## 📄 License
+
+MIT License - Tự do sử dụng cho mọi mục đích
+
+## 👨‍💻 Phát triển bởi
+
+Vinh - 2024
+
+---
+
+**Happy Spinning! 🎉**
